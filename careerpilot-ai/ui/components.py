@@ -1,6 +1,7 @@
 """Module 3 · Reusable UI components shared by every page."""
 import streamlit as st
 
+from core.config import PER_VISITOR
 from core.db import init_db
 from services import store
 
@@ -14,6 +15,8 @@ def setup(title: str, icon: str = "🌅"):
     st.set_page_config(page_title=f"CareerPilot · {title}", page_icon=icon, layout="wide")
     st.markdown(CSS, unsafe_allow_html=True)
     init_db()
+    st.sidebar.caption("🔒 Your data is private to this browser session." if PER_VISITOR
+                       else "⚠️ Shared mode: everyone who opens this app sees the same data.")
     st.title(f"{icon} {title}")
 
 
